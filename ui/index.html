@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Trio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <button id="new" class="new" data-t="newChat"></button>
+  <nav id="chats" data-label="chats"></nav>
+  <button id="openSettings" class="quiet" data-t="settings"></button>
+</aside>
+
+<main>
+  <header>
+    <button id="toggleSide" class="quiet icon" data-label="toggleChats">☰</button>
+    <section class="who" data-who="claude">
+      <span class="face claude">C</span>
+      <div>
+        <p class="line"><b>Claude</b> <bdi class="model"></bdi></p>
+        <p class="state"></p>
+      </div>
+    </section>
+    <section class="who" data-who="gpt">
+      <span class="face gpt">G</span>
+      <div>
+        <p class="line"><b>ChatGPT</b> <bdi class="model"></bdi></p>
+        <p class="state"></p>
+      </div>
+    </section>
+  </header>
+
+  <div id="log" role="log" aria-live="polite">
+    <div id="empty">
+      <h1 data-t="emptyTitle"></h1>
+      <p data-t="emptyHint"></p>
+      <div id="ideas"></div>
+    </div>
+    <div id="msgs"></div>
+  </div>
+
+  <footer>
+    <div id="notice" role="alert" hidden><span></span><button class="quiet" id="closeNotice" data-label="hide">✕</button></div>
+    <form id="form">
+      <textarea id="input" rows="1" data-label="message"></textarea>
+      <button id="stop" type="button" hidden data-t="stop"></button>
+      <button id="send" type="submit" data-t="send"></button>
+    </form>
+    <div class="tools">
+      <div class="seg" id="target" role="radiogroup" data-label="whoAnswers">
+        <button type="button" role="radio" data-v="both" aria-checked="true" data-t="both"></button>
+        <button type="button" role="radio" data-v="claude" aria-checked="false">Claude</button>
+        <button type="button" role="radio" data-v="gpt" aria-checked="false">ChatGPT</button>
+      </div>
+      <label><span data-t="each"></span>
+        <select id="rounds">
+          <option value="1" data-t="once"></option>
+          <option value="2" data-t="twice"></option>
+          <option value="3" data-t="times" data-arg="3"></option>
+          <option value="5" data-t="times" data-arg="5"></option>
+        </select>
+      </label>
+      <button type="button" id="more" class="quiet" hidden data-t="keepGoing"></button>
+      <ol id="rail" data-label="turns"></ol>
+    </div>
+  </footer>
+</main>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2 data-t="settings"></h2>
+    <label>Language · اللغة <select name="lang">
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+    </select></label>
+    <label><span data-t="yourName"></span> <input name="name" maxlength="40" dir="auto"></label>
+    <label><span data-t="model" data-arg="Claude"></span> <select name="claude_model"></select></label>
+    <label><span data-t="model" data-arg="ChatGPT"></span> <select name="gpt_model"></select></label>
+    <label><span data-t="effort"></span>
+      <select name="effort">
+        <option value="low" data-t="low"></option>
+        <option value="medium" data-t="medium"></option>
+        <option value="high" data-t="high"></option>
+      </select>
+    </label>
+    <p class="hint" data-t="restartHint"></p>
+    <menu>
+      <button value="cancel" class="quiet" data-t="cancel"></button>
+      <button value="ok" class="primary" data-t="save"></button>
+    </menu>
+  </form>
+</dialog>
+
+<dialog id="confirm">
+  <form method="dialog">
+    <h2 data-t="deleteTitle"></h2>
+    <p id="confirmTitle"></p>
+    <p class="hint" data-t="deleteHint"></p>
+    <menu>
+      <button value="cancel" class="quiet" data-t="no"></button>
+      <button value="ok" class="danger" data-t="delete"></button>
+    </menu>
+  </form>
+</dialog>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
